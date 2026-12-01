@@ -63,30 +63,42 @@ public class Selenium_11_Actions {
 
     @Test
     public void TC_04_Random() {
+        // Chọn nhiều block ngẫu nhiên
+
         driver.get("https://automationfc.github.io/jquery-selectable/");
         List<WebElement> numbers = driver.findElements(By.cssSelector("ol#selectable>li.ui-state-default"));
 
-        // Chọn nhiều block ngẫu nhiên
-        Keys keys;
-        if (osName.startsWith("Mac")){
-            keys = Keys.COMMAND;
-        } else {
-            keys = Keys.CONTROL;
-        }
-        actions.keyDown(Keys.CONTROL).perform(); // Nhấn Ctrl xuống
+        // Xác định hệ điều hành - Cách 1: Dùng toán tử tam nguyên
+        Keys keys = osName.startsWith("Mac") ? Keys.COMMAND : Keys.CONTROL;
 
-        // chọn các số cần click
-        actions.click(numbers.get(8))
-                .pause(Duration.ofSeconds(1))
-                .click(numbers.get(10))
-                .pause(Duration.ofSeconds(1))
-                .click(numbers.get(15))
-                .pause(Duration.ofSeconds(1))
-                .click(numbers.get(18))
-                .pause(Duration.ofSeconds(1))
-                .click(numbers.get(20))
-                .pause(Duration.ofSeconds(1))
-                .perform();
+//        // - Xác định hệ điều hành - Cách 2
+//        Keys keys;
+//        if (osName.startsWith("Mac")){// Chọn nhiều block ngẫu nhiên
+//            keys = Keys.COMMAND;
+//        } else {
+//            keys = Keys.CONTROL;
+//        }
+
+        // chọn các số cần click - Cách 1 dùng vòng lặp chọn
+        int[] numberInt = new int[]{8,10,12,15,19};
+        actions.keyDown(keys).perform(); // Nhấn Ctrl xuống
+        for (int i: numberInt) {
+            actions.click(numbers.get(i)).pause(Duration.ofSeconds(1)).perform();
+        }
+
+        // chọn các số cần click - Cách 2 chọn từng số
+//        actions.keyDown(keys).perform(); // Nhấn Ctrl xuống
+//        actions.click(numbers.get(8))
+//                .pause(Duration.ofSeconds(1))
+//                .click(numbers.get(10))
+//                .pause(Duration.ofSeconds(1))
+//                .click(numbers.get(15))
+//                .pause(Duration.ofSeconds(1))
+//                .click(numbers.get(18))
+//                .pause(Duration.ofSeconds(1))
+//                .click(numbers.get(20))
+//                .pause(Duration.ofSeconds(1))
+//                .perform();
 
         actions.keyUp(keys).perform(); // Nhả Ctrl ra
         Assert.assertEquals(driver.findElements(By.cssSelector("ol#selectable>li.ui-selected")).size(), 5);
