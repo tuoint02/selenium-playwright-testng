@@ -90,7 +90,7 @@ public class Selenium_12_Popup {
     }
 
     @Test
-    public void TC_03_Random_Popup_Implicit() {
+    public void TC_03_Random_Popup_Implicit() throws InterruptedException {
         // Dùng implicitlyWait
         driver.get("https://www.fahasa.com/");
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
@@ -98,8 +98,23 @@ public class Selenium_12_Popup {
         // 1- Nếu nó hiển thị thì đọc nội dung trong popup rồi close đi, sau đó qua step tiếp theo
         // 2- Nếu nó không hiển thị thì qua step tiếp theo
 
-        // Step tiếp theo: Nhập tìm kiếm bất kỳ, sau đó verify kết quả tìm kiếm
+        By marketingPopup = By.cssSelector("div.brz-container picture");
 
+        if (driver.findElements(marketingPopup).size() > 0 && driver.findElements(marketingPopup).getFirst().isDisplayed()){
+            // Tương tác lên popup
+            System.out.println(driver.findElement(By.cssSelector("div.brz-container picture>img")).getDomProperty("src"));
+
+            // Close đi
+            driver.findElement(By.cssSelector("div[aria-label='Close popup']")).click();
+            // Popup đã close
+            Assert.assertEquals(driver.findElements(marketingPopup).size(),0);
+        }
+
+        // Step tiếp theo: Nhập tìm kiếm bất kỳ, sau đó verify kết quả tìm kiếm
+        driver.findElement(By.cssSelector("input#search_desktop")).sendKeys("Saikyo Jump");
+        driver.findElement(By.cssSelector("span.button-search")).click();
+        Thread.sleep(2000);
+        Assert.assertEquals(driver.findElement(By.cssSelector("div.search-term-text")).getText(),"Saikyo Jump (2 kết quả)");
     }
 
     @Test
