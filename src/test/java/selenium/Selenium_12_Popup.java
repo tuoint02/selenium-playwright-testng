@@ -2,7 +2,6 @@ package selenium;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.bidi.protocol.script.DedicatedWorkerRealmInfo;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -91,14 +90,21 @@ public class Selenium_12_Popup {
     }
 
     @Test
-    public void TC_03_() {
+    public void TC_03_Random_Popup_Implicit() {
         // Dùng implicitlyWait
         driver.get("https://www.fahasa.com/");
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
+        // Random: 2 trường hợp
+        // 1- Nếu nó hiển thị thì đọc nội dung trong popup rồi close đi, sau đó qua step tiếp theo
+        // 2- Nếu nó không hiển thị thì qua step tiếp theo
+
+        // Step tiếp theo: Nhập tìm kiếm bất kỳ, sau đó verify kết quả tìm kiếm
+
     }
 
     @Test
     public void TC_04_() {
-        // Dùng implicitlyWait
+        // Dùng ExplicitWait
         driver.get("https://www.fahasa.com/");
     }
 
@@ -110,7 +116,7 @@ public class Selenium_12_Popup {
 
     @Test
     public void TC_06_() {
-        // Dùng implicitlyWait
+        // Dùng ExplicitWait
         driver.get("https://vnk.edu.vn/");
     }
 
@@ -122,7 +128,7 @@ public class Selenium_12_Popup {
 
     @Test
     public void TC_08_() {
-        // Dùng implicitlyWait
+        // Dùng ExplicitWait
         driver.get("https://tiki.vn/");
     }
 
@@ -134,7 +140,7 @@ public class Selenium_12_Popup {
 
     @Test
     public void TC_10_() {
-        // Dùng implicitlyWait
+        // Dùng ExplicitWait
         driver.get("https://jtexpress.vn/vi");
     }
 
@@ -146,7 +152,7 @@ public class Selenium_12_Popup {
 
     @Test
     public void TC_12_() {
-        // Dùng implicitlyWait
+        // Dùng ExplicitWait
         driver.get("https://www.kmplayer.com/home");
     }
 
