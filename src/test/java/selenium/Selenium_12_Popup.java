@@ -1,6 +1,7 @@
 package selenium;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -118,15 +119,54 @@ public class Selenium_12_Popup {
     }
 
     @Test
-    public void TC_04_() {
+    public void TC_04_Random_Popup_Explicit() {
         // Dùng ExplicitWait
         driver.get("https://www.fahasa.com/");
+        By marketingPopup = By.cssSelector("div.brz-container picture");
+        WebDriverWait explicitWait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        Boolean isPopupDisplayed;
+
+        // Điều kiện Wait
+        try {
+            explicitWait.until(ExpectedConditions.visibilityOfElementLocated(marketingPopup));
+
+            // Close đi
+            driver.findElement(By.cssSelector("div[aria-label='Close popup']")).click();
+            // Popup không còn hiển thị
+            explicitWait.until(ExpectedConditions.invisibilityOfElementLocated(marketingPopup));
+
+        } catch (Exception e){
+            System.out.println("Popup không hiển thị");
+        }
+
+        // Step tiếp theo: Nhập tìm kiếm bất kỳ, sau đó verify kết quả tìm kiếm
+        driver.findElement(By.cssSelector("input#search_desktop")).sendKeys("Saikyo Jump");
+        explicitWait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("span.button-search"))).click();
+
+        // Wait icon loading biến mất
+        explicitWait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector("div.loadingSearch")));
+
+        // Wait và Verify text
+        Assert.assertTrue(explicitWait.until(ExpectedConditions.textToBe(By.cssSelector("div.search-term-text"),"Saikyo Jump (2 kết quả)")));
+
     }
 
     @Test
-    public void TC_05_() {
+    public void TC_05_Random_Popup_Implicit() throws InterruptedException {
         // Dùng implicitlyWait
         driver.get("https://vnk.edu.vn/");
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
+        By makertingPopup = By.cssSelector("div.pum-content");
+        if (driver.findElements(makertingPopup).size() > 0 && driver.findElements(makertingPopup).getFirst().isDisplayed()) {
+            System.out.println(driver.findElement(By.cssSelector("img.aligncenter")).getDomProperty("srcset"));
+            driver.findElement(By.cssSelector("button.pum-close")).click();
+            Assert.assertEquals(driver.findElements(makertingPopup).size(),0);
+        }
+
+       // driver.findElement(By.cssSelector("button.btn-danger")).click();
+       // Assert.assertEquals(driver.findElement(By.cssSelector("//h1[text()='Lịch khai giảng trung tâm VNK EDU']")).getText(),"Lịch khai giảng trung tâm VNK EDU");
+
     }
 
     @Test
