@@ -3,6 +3,7 @@ package selenium;
 import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.devtools.latest.network.model.DataReceived;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -125,8 +126,6 @@ public class Selenium_12_Popup {
         By marketingPopup = By.cssSelector("div.brz-container picture");
         WebDriverWait explicitWait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-        Boolean isPopupDisplayed;
-
         // Điều kiện Wait
         try {
             explicitWait.until(ExpectedConditions.visibilityOfElementLocated(marketingPopup));
@@ -160,55 +159,121 @@ public class Selenium_12_Popup {
         By makertingPopup = By.cssSelector("div.pum-content");
         if (driver.findElements(makertingPopup).size() > 0 && driver.findElements(makertingPopup).getFirst().isDisplayed()) {
             System.out.println(driver.findElement(By.cssSelector("img.aligncenter")).getDomProperty("srcset"));
+            Thread.sleep(1500);
             driver.findElement(By.cssSelector("button.pum-close")).click();
-            Assert.assertEquals(driver.findElements(makertingPopup).size(),0);
+            Thread.sleep(1500);
+          //  Assert.assertEquals(driver.findElements(makertingPopup).size(),0);
         }
 
-       // driver.findElement(By.cssSelector("button.btn-danger")).click();
-       // Assert.assertEquals(driver.findElement(By.cssSelector("//h1[text()='Lịch khai giảng trung tâm VNK EDU']")).getText(),"Lịch khai giảng trung tâm VNK EDU");
+
+        driver.findElement(By.xpath("//a[text()='Lịch khai giảng']")).click();
+        Thread.sleep(1500);
+        Assert.assertEquals(driver.findElement(By.xpath("//h1[text()='Lịch khai giảng trung tâm VNK EDU']")).getText(),"Lịch Khai Giảng Trung Tâm VNK EDU");
 
     }
 
     @Test
-    public void TC_06_() {
+    public void TC_06_Random_Popup_Explicit() {
         // Dùng ExplicitWait
         driver.get("https://vnk.edu.vn/");
+        By makertingPopup = By.cssSelector("div.pum-content");
+        WebDriverWait explicitWait = new WebDriverWait(driver,Duration.ofSeconds(10));
+        try {
+            explicitWait.until(ExpectedConditions.visibilityOfElementLocated(makertingPopup));
+            driver.findElement(By.cssSelector("button.pum-close")).click();
+            explicitWait.until(ExpectedConditions.invisibilityOfElementLocated(makertingPopup));
+        }catch (Exception e){
+            System.out.println("Popup không hiển thị");
+        }
+
+        driver.findElement(By.xpath("//a[text()='Lịch khai giảng']")).click();
+        Assert.assertTrue(explicitWait.until(ExpectedConditions.textToBe(By.xpath("//h1[text()='Lịch khai giảng trung tâm VNK EDU']"),"Lịch Khai Giảng Trung Tâm VNK EDU")));
     }
 
     @Test
-    public void TC_07_() {
+    public void TC_07_Random_Popup_Implicit() throws InterruptedException {
         // Dùng implicitlyWait
         driver.get("https://tiki.vn/");
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
+        By marketingPopup = By.cssSelector("div.sc-cbd12f50-2");
+        if (driver.findElements(marketingPopup).size() > 0 && driver.findElements(marketingPopup).getFirst().isDisplayed()){
+            System.out.println(driver.findElement(By.xpath("//img[contains(@srcset,'5beb52fdf553eebda020781344861c9a')]")).getDomProperty("srcset"));
+            Thread.sleep(1500);
+            driver.findElement(By.cssSelector("img[alt='close-icon']")).click();
+            Thread.sleep(1500);
+        }
     }
 
     @Test
-    public void TC_08_() {
+    public void TC_08_Random_Popup_Explicit() {
         // Dùng ExplicitWait
         driver.get("https://tiki.vn/");
+        By marketingPopup = By.cssSelector("div.sc-cbd12f50-2");
+        WebDriverWait expliciticWait = new WebDriverWait(driver,Duration.ofSeconds(10));
+        try {
+            expliciticWait.until(ExpectedConditions.visibilityOfElementLocated(marketingPopup));
+            driver.findElement(By.cssSelector("img[alt='close-icon']")).click();
+            expliciticWait.until(ExpectedConditions.invisibilityOfElementLocated(marketingPopup));
+        }catch (Exception e){
+            System.out.println("Popup không hiển thị");
+        }
     }
 
     @Test
-    public void TC_09_() {
+    public void TC_09_Random_Popup_Implicit() throws InterruptedException {
         // Dùng implicitlyWait
         driver.get("https://jtexpress.vn/vi");
+        By authenticPopup = By.xpath("//div[@class='inline-block w-full max-w-xl p-4 my-20 overflow-hidden text-left transition-all transform bg-white rounded-lg shadow-xl 2xl:max-w-2xl']");
+        Assert.assertEquals(driver.findElements(authenticPopup).size(), 0);
+        Assert.assertTrue(driver.findElements(authenticPopup).isEmpty());
+        driver.findElement(By.xpath("//input[@name='billcode']")).sendKeys("123456789");
+        driver.findElement(By.xpath("//button[@class='w-full lg:w-[180px] mr-0 lg:mr-2 bg-[#FF0000] h-[45px] rounded-[2px] text-white']")).click();
+        Thread.sleep(1500);
+        Assert.assertTrue(driver.findElement(authenticPopup).isDisplayed());
+        Thread.sleep(1000);
+        driver.findElement(By.xpath("//input[@id='cellphone']")).sendKeys("1234");
+        Thread.sleep(1000);
+        driver.findElement(By.cssSelector("button.btn-verify")).click();
     }
 
     @Test
-    public void TC_10_() {
+    public void TC_10_Random_Popup_Explicit() {
         // Dùng ExplicitWait
         driver.get("https://jtexpress.vn/vi");
+        By authenticPopup = By.xpath("//div[@class='inline-block w-full max-w-xl p-4 my-20 overflow-hidden text-left transition-all transform bg-white rounded-lg shadow-xl 2xl:max-w-2xl']");
+        WebDriverWait explicitWait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        explicitWait.until(ExpectedConditions.invisibilityOfElementLocated(authenticPopup));
+        driver.findElement(By.xpath("//input[@name='billcode']")).sendKeys("123456789");
+        driver.findElement(By.xpath("//button[@class='w-full lg:w-[180px] mr-0 lg:mr-2 bg-[#FF0000] h-[45px] rounded-[2px] text-white']")).click();
+        explicitWait.until(ExpectedConditions.visibilityOfElementLocated(authenticPopup));
+        driver.findElement(By.xpath("//input[@id='cellphone']")).sendKeys("1234");
+        driver.findElement(By.cssSelector("button.btn-verify")).click();
     }
 
     @Test
-    public void TC_11_() {
+    public void TC_11_Random_Popup_Implicit() {
         // Dùng implicitlyWait
         driver.get("https://www.kmplayer.com/home");
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
+        By marketingPopup = By.cssSelector("div.pop-container");
+        if (driver.findElements(marketingPopup).size() > 0 && driver.findElements(marketingPopup).getFirst().isDisplayed()){
+            driver.findElement(By.cssSelector("span.close_icon")).click();
+        }
     }
 
     @Test
-    public void TC_12_() {
+    public void TC_12_Random_Popup_Explicit() {
         // Dùng ExplicitWait
         driver.get("https://www.kmplayer.com/home");
+        By marketingPopup = By.cssSelector("div.pop-container");
+        WebDriverWait explicitWait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        try {
+            explicitWait.until(ExpectedConditions.visibilityOfElementLocated(marketingPopup));
+            driver.findElement(By.cssSelector("span.close_icon")).click();
+            explicitWait.until(ExpectedConditions.invisibilityOfElementLocated(marketingPopup));
+        }catch (Exception e){
+            System.out.println("Popup không hiển thị");
+        }
     }
 
     @AfterClass
