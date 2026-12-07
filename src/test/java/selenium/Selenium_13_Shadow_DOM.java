@@ -43,14 +43,11 @@ public class Selenium_13_Shadow_DOM {
         WebElement nestedShadowHost = shadowRoot.findElement(By.cssSelector("div#nested_shadow_host"));
         SearchContext nestedShadowRoot = nestedShadowHost.getShadowRoot();
 
-        // nested text
-        System.out.println(nestedShadowRoot.findElement(By.cssSelector("div#nested_shadow_content>div")).getText());
+        System.out.println(nestedShadowRoot.findElement(By.cssSelector("div#nested_shadow_content>div")).getText()); // nested text
 
-        // some text
-        System.out.println(shadowRoot.findElement(By.cssSelector("span#shadow_content>span.info")).getText());
+        System.out.println(shadowRoot.findElement(By.cssSelector("span#shadow_content>span.info")).getText()); // some text
 
-        // scroll.html
-        System.out.println(driver.findElement(By.xpath("//a[text()='scroll.html']")).getText());
+        System.out.println(driver.findElement(By.xpath("//a[text()='scroll.html']")).getText()); // scroll.html
 
         Assert.assertFalse(shadowRoot.findElement(By.cssSelector("input[type='checkbox']")).isSelected());
     }
@@ -80,11 +77,11 @@ public class Selenium_13_Shadow_DOM {
         SearchContext hgf360ShadowRoot = hgf360.getShadowRoot();
 
         // Shadow 2
-        WebElement hgf360Login = hgf360ShadowRoot.findElement(By.cssSelector("hgf-c360login"));
+        WebElement hgf360Login = hgf360ShadowRoot.findElement(By.cssSelector(".desktop-login>hgf-c360login"));
         SearchContext hgf360LoginShadowRoot = hgf360Login.getShadowRoot();
 
         // Shadow 3
-        WebElement hgfButton = hgf360LoginShadowRoot.findElement(By.cssSelector("hgf-popover[class='hgf-popover']>hgf-button"));
+        WebElement hgfButton = hgf360LoginShadowRoot.findElement(By.cssSelector("hgf-popover>hgf-button"));
         SearchContext hgfButtonShadowRoot = hgfButton.getShadowRoot();
 
         System.out.println(hgfButtonShadowRoot.findElement(By.cssSelector("button.hgf-button")).getDomAttribute("part"));
