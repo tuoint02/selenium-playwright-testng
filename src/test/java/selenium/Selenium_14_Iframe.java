@@ -14,7 +14,7 @@ import org.testng.annotations.Test;
 
 import java.time.Duration;
 
-public class Selenium_13_Iframe {
+public class Selenium_14_Iframe {
     WebDriver driver;
 
     @BeforeClass
